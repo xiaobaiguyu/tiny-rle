@@ -1,3 +1,3 @@
-f=require('fs');({MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env);n=f.readdirSync(i)[0]
-f.writeFileSync(o+'/'+n.slice(0,-2)+'out',f.readFileSync(i+'/'+n,'utf8').match(/[A-Z]+/g).map(l=>l.replace(/(.)\1*/g,m=>m.length+m[0])).join(`
-`))
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+const file = readdirSync('/input')[0];
+writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').replace(/\d+\n|(\w)\1*/g, (a, b) => b ? a.length + b : ''));
